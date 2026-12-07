@@ -1,4 +1,4 @@
-"""Jev 互換のローカル判定エンドポイント。vLLM(qwen3.8-27b)の 1 トークン logprob で答える。
+"""Jev 互換のローカル判定エンドポイント。常駐 LLM(resident-llm)の 1 トークン logprob で答える。
 
     python3 jev_shim.py --port 9750            # POST /v1/systemone を受ける(127.0.0.1)
     python3 jev_shim.py --host 0.0.0.0         # LAN へ開く(認証なし、警告が出る)
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from chakuho import netsafe  # noqa: E402
 
 VLLM = "http://localhost:8006/v1/chat/completions"
-MODEL = "qwen3.8-27b"
+MODEL = "resident-llm"
 SYSTEM = ("You are a decision engine inside a program. You never explain. "
           "You answer with exactly one label from the allowed list.")
 
